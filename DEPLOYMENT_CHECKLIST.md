@@ -7,12 +7,6 @@
 - [ ] MongoDB Atlas cluster set up with connection string
 - [ ] .gitignore files in place (root, backend, frontend)
 
-### ✅ Backend Preparation
-- [ ] Environment variables ready:
-  - `MONGODB_URI=mongodb+srv://vishwa:7GNfUejUCNx39tMw@clusterone.fzyfn.mongodb.net/whatsapp?retryWrites=true&w=majority`
-  - `NODE_ENV=production`
-- [ ] Package.json includes engines specification
-- [ ] Server.js updated with production CORS settings
 
 ### ✅ Frontend Preparation
 - [ ] Build command tested locally: `npm run build`
