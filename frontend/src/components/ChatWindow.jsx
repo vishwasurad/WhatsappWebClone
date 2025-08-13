@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { Send, Phone, Video, MoreVertical, Check, CheckCheck } from 'lucide-react';
+import { FiSend, FiPhone, FiVideo, FiMoreVertical, FiCheck } from 'react-icons/fi';
+import { BsCheckAll } from 'react-icons/bs';
 import { sendMessage } from '../services/api';
 import { joinConversation, sendMessageSocket, onNewMessage, onStatusUpdate, offNewMessage, offStatusUpdate } from '../services/socket';
 import { format } from 'date-fns';
@@ -79,13 +80,13 @@ const ChatWindow = ({ selectedChat, messages, onNewMessage }) => {
     
     switch (status) {
       case 'sent':
-        return <Check className="w-4 h-4 text-gray-400" />;
+        return <FiCheck className="w-4 h-4 text-gray-400" />;
       case 'delivered':
-        return <CheckCheck className="w-4 h-4 text-gray-400" />;
+        return <BsCheckAll className="w-4 h-4 text-gray-400" />;
       case 'read':
-        return <CheckCheck className="w-4 h-4 text-blue-500" />;
+        return <BsCheckAll className="w-4 h-4 text-blue-500" />;
       default:
-        return <Check className="w-4 h-4 text-gray-400" />;
+        return <FiCheck className="w-4 h-4 text-gray-400" />;
     }
   };
 
@@ -126,9 +127,9 @@ const ChatWindow = ({ selectedChat, messages, onNewMessage }) => {
         </div>
         
         <div className="flex items-center space-x-4">
-          <Video className="w-5 h-5 text-gray-600 cursor-pointer hover:text-gray-800" />
-          <Phone className="w-5 h-5 text-gray-600 cursor-pointer hover:text-gray-800" />
-          <MoreVertical className="w-5 h-5 text-gray-600 cursor-pointer hover:text-gray-800" />
+          <FiVideo className="w-5 h-5 text-gray-600 cursor-pointer hover:text-gray-800" />
+          <FiPhone className="w-5 h-5 text-gray-600 cursor-pointer hover:text-gray-800" />
+          <FiMoreVertical className="w-5 h-5 text-gray-600 cursor-pointer hover:text-gray-800" />
         </div>
       </div>
 
@@ -194,7 +195,7 @@ const ChatWindow = ({ selectedChat, messages, onNewMessage }) => {
             {sending ? (
               <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
-              <Send className="w-5 h-5" />
+              <FiSend className="w-5 h-5" />
             )}
           </button>
         </form>

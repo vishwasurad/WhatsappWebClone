@@ -1,4 +1,4 @@
-import { Search, MoreVertical } from 'lucide-react';
+import { FiSearch, FiMoreVertical } from 'react-icons/fi';
 import { formatDistanceToNow } from 'date-fns';
 
 const ChatList = ({ conversations, selectedChat, onChatSelect, loading }) => {
@@ -21,12 +21,12 @@ const ChatList = ({ conversations, selectedChat, onChatSelect, loading }) => {
       <div className="bg-gray-100 p-4 border-b">
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-xl font-semibold text-gray-800">Chats</h1>
-          <MoreVertical className="w-5 h-5 text-gray-600 cursor-pointer" />
+          <FiMoreVertical className="w-5 h-5 text-gray-600 cursor-pointer" />
         </div>
         
         {/* Search */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
             type="text"
             placeholder="Search or start new chat"
