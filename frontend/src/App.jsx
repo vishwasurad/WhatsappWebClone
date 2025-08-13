@@ -24,10 +24,12 @@ function App() {
 
   const loadConversations = async () => {
     try {
+      console.log('🔄 Loading conversations from:', import.meta.env.VITE_API_URL || 'http://localhost:5000/api')
       const data = await getConversations()
+      console.log('✅ Conversations loaded:', data)
       setConversations(data)
     } catch (error) {
-      console.error('Error loading conversations:', error)
+      console.error('❌ Error loading conversations:', error)
     } finally {
       setLoading(false)
     }
@@ -35,10 +37,12 @@ function App() {
 
   const loadMessages = async (wa_id) => {
     try {
+      console.log('🔄 Loading messages for:', wa_id)
       const data = await getMessages(wa_id)
+      console.log('✅ Messages loaded:', data)
       setMessages(data)
     } catch (error) {
-      console.error('Error loading messages:', error)
+      console.error('❌ Error loading messages:', error)
     }
   }
 

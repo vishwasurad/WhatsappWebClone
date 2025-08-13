@@ -19,7 +19,7 @@ const io = new Server(server, {
           'https://whatsapp-frontend-vishwa.onrender.com',
           'https://your-frontend-domain.vercel.app',
         ] 
-      : ['http://localhost:3000', 'http://localhost:5173'],
+      : ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:5174'],
     methods: ['GET', 'POST']
   }
 });
@@ -33,7 +33,7 @@ app.use(cors({
         'https://whatsapp-frontend-vishwa.onrender.com',
         'https://your-frontend-domain.vercel.app',
       ] 
-    : ['http://localhost:3000', 'http://localhost:5173'],
+    : ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:5174'],
   credentials: true
 }));
 app.use(express.json());
@@ -116,27 +116,25 @@ const startServer = async () => {
     // Connect to database
     await connectDB();
 
-    // Process payloads only once in production
-    if (process.env.NODE_ENV === 'production') {
-      console.log('🔄 Production environment - checking for sample data...');
-      
-      // Add delay and check if messages exist
-      setTimeout(async () => {
-        try {
-          const messageCount = await Message.countDocuments();
-          
-          if (messageCount === 0) {
-            console.log('📥 No messages found. Processing sample payloads...');
-            await processAllPayloads();
-            console.log('✅ Sample payloads processed successfully!');
-          } else {
-            console.log(`ℹ️ Database already has ${messageCount} messages. Skipping payload processing.`);
-          }
-        } catch (error) {
-          console.log('⚠️ Payload processing skipped:', error.message);
+    // Process payloads in both development and production
+    console.log('🔄 Checking for sample data...');
+    
+    // Add delay and check if messages exist
+    setTimeout(async () => {
+      try {
+        const messageCount = await Message.countDocuments();
+        
+        if (messageCount === 0) {
+          console.log('📥 No messages found. Processing sample payloads...');
+          await processAllPayloads();
+          console.log('✅ Sample payloads processed successfully!');
+        } else {
+          console.log(`ℹ️ Database already has ${messageCount} messages. Skipping payload processing.`);
         }
-      }, 3000); // Reduced to 3 seconds
-    }
+      } catch (error) {
+        console.log('⚠️ Payload processing skipped:', error.message);
+      }
+    }, 3000); // 3 seconds delay
 
     // Start server
     server.listen(PORT, () => {

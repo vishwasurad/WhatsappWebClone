@@ -10,12 +10,16 @@ const api = axios.create({
 });
 
 export const getConversations = async () => {
+  console.log('🌐 API: Fetching conversations from:', API_BASE_URL + '/conversations');
   const response = await api.get('/conversations');
+  console.log('📥 API: Conversations response:', response.data);
   return response.data;
 };
 
 export const getMessages = async (wa_id) => {
+  console.log('🌐 API: Fetching messages for:', wa_id, 'from:', API_BASE_URL + `/conversations/${wa_id}/messages`);
   const response = await api.get(`/conversations/${wa_id}/messages`);
+  console.log('📥 API: Messages response:', response.data);
   return response.data;
 };
 

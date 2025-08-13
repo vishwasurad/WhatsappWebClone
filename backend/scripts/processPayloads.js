@@ -131,5 +131,7 @@ const processStatusPayload = async (payload) => {
   }
 };
 
-// Run the script
-processPayloads();
+// Run the script only if this file is executed directly
+if (import.meta.url === `file://${process.argv[1]}`) {
+  processPayloads();
+}
