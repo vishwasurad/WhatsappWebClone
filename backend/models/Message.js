@@ -4,7 +4,8 @@ const messageSchema = new mongoose.Schema({
   id: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
+    index: true
   },
   from: {
     type: String,
@@ -58,7 +59,6 @@ const messageSchema = new mongoose.Schema({
 
 // Index for efficient queries
 messageSchema.index({ wa_id: 1, timestamp: 1 });
-messageSchema.index({ id: 1 });
 messageSchema.index({ meta_msg_id: 1 });
 
 export default mongoose.model('ProcessedMessage', messageSchema);
